@@ -96,9 +96,10 @@ const checkLayout = () => {
         if (((right - left) < (width * 0.6)) || ((bottom - top) < (height * 0.6)))
             continue;
 
+        // (menus scroll through that strip, their last entry ends above it)
         const x = (left + right) / 2;
         const y = (top + bottom) / 2;
-        if ((bottomInset > 0) && (y > (window.innerHeight - bottomInset)) && (control.closest("#pageWrapper, #desktopFooterWrapper") !== null))
+        if ((bottomInset > 0) && (y > (window.innerHeight - bottomInset)) && (control.closest("#pageWrapper, #desktopFooterWrapper") !== null) && (control.closest(".contextMenu") === null))
             problems.push(`${describe(control)} is in the strip of the home indicator`);
 
         const hit = document.elementFromPoint(x, y);
