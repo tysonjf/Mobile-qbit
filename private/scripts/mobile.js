@@ -34,7 +34,9 @@
  *  - the switch of the search plugin cards
  *  - row height of the torrents table when the virtual list is used
  *  - the download and "More actions" buttons of the search result cards
+ *  - the button that shows the options and filters of the Search tab
  *  - the RSS tab as pages: feeds, articles of a feed, an article
+ *  - the space for the fixed header
  *  - the browser's theme color (status bar of the app added to the home screen)
  *  - column names for the cards of the Trackers and Peers tabs
  */
@@ -420,6 +422,16 @@ window.qBittorrent.Mobile ??= (() => {
         event.preventDefault();
     };
 
+    /* Header */
+
+    // The header is fixed in the phone layout (see mobile.css), the page starts below it
+    const setupHeaderHeight = () => {
+        const header = document.getElementById("desktopHeader");
+        new ResizeObserver(() => {
+            document.documentElement.style.setProperty("--mobile-header-height", `${header.offsetHeight}px`);
+        }).observe(header);
+    };
+
     /* Theme color */
 
     // The theme-color meta tags follow the system's color scheme. The WebUI can be
@@ -536,7 +548,10 @@ window.qBittorrent.Mobile ??= (() => {
         const { contentWrapperEl, windowEl } = instance;
         const requested = instance.mobileRequestedSize;
         const viewportWidth = document.documentElement.clientWidth;
-        const viewportHeight = window.innerHeight;
+        // without the strip for the home indicator (see mobile.css)
+        const footer = document.getElementById("desktopFooterWrapper");
+        const bottomInset = (footer !== null) ? (Number.parseFloat(window.getComputedStyle(footer).paddingBottom) || 0) : 0;
+        const viewportHeight = window.innerHeight - bottomInset;
 
         if (!isMobileLayout()) {
             if (!instance.isMobileFitted)
@@ -774,10 +789,48 @@ window.qBittorrent.Mobile ??= (() => {
         };
     };
 
+    // Search tab: the category, the plugins, the filters and the "Search plugins..." button
+    // are behind one button, so that the results get most of the screen
+    const setupSearchFilters = () => {
+        const view = document.getElementById("searchResults");
+        const button = document.getElementById("mobileSearchFiltersButton");
+        if ((view === null) || (button === null))
+            return;
+
+        const setOpen = (open) => {
+            view.classList.toggle("mobileSearchFiltersOpen", open);
+            button.setAttribute("aria-expanded", String(open));
+        };
+        button.addEventListener("click", () => {
+            setOpen(!view.classList.contains("mobileSearchFiltersOpen"));
+        });
+        document.getElementById("startSearchButton").addEventListener("click", () => {
+            setOpen(false);
+        });
+
+        // a dot on the button while the filters hide results, also when they aren't shown
+        const visibleCount = document.getElementById("numSearchResultsVisible");
+        const totalCount = document.getElementById("numSearchResultsTotal");
+        const updateButton = () => {
+            button.classList.toggle("mobileFiltersActive", visibleCount.textContent !== totalCount.textContent);
+        };
+        const observer = new MutationObserver(updateButton);
+        for (const count of [visibleCount, totalCount])
+            observer.observe(count, { childList: true, characterData: true, subtree: true });
+        updateButton();
+    };
+
     const patchSearchResultsTable = () => {
         const SearchResultsTable = window.qBittorrent.DynamicTable?.SearchResultsTable;
         if (SearchResultsTable === undefined)
             return;
+
+        const setup = SearchResultsTable.prototype.setup;
+        SearchResultsTable.prototype.setup = function(...args) {
+            const result = setup.apply(this, args);
+            setupSearchFilters();
+            return result;
+        };
 
         const updateRowElement = SearchResultsTable.prototype.updateRowElement;
         SearchResultsTable.prototype.updateRowElement = function(tr, ...args) {
@@ -924,6 +977,7 @@ window.qBittorrent.Mobile ??= (() => {
                 setupFiltersDrawer();
                 setupDetailsPanel();
                 setupTorrentSelection();
+                setupHeaderHeight();
                 setupThemeColor();
             });
         }

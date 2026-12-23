@@ -54,6 +54,10 @@ What changes on a phone:
 * The Options window, Search, RSS, RSS Downloader, Log and all other dialogs reflow
   for narrow screens; text fields use a 16px font so iOS doesn't zoom in. The Torrent
   Creator shows its tasks as cards.
+* **Search** shows the search box, the sort buttons and the results. The funnel button
+  shows the rest: category, plugins, filters, *Search plugins...* and the tab of the
+  search (several searches always show their tabs). It gets a red dot while a filter
+  hides results. The torrent toolbar and the status bar are on the other tabs.
 * **RSS**: the feeds fill the tab. Tap a feed for its articles and an article to read
   it; the ‹ button goes back. An article has a *Download torrent* button, as a double
   tap on it would open it instead.
@@ -74,7 +78,8 @@ shows the login page instead of the last data.
 
 **Add to Home Screen** (Safari, Chrome) gives the WebUI the qBittorrent icon and opens
 it like an app (see [Step 3](INSTALL.md#step-3-open-it-on-your-phone) of the
-installation guide).
+installation guide). On phones the header and the status bar are solid, fixed bars, because
+iOS 26 and later blur the top and bottom edges of home screen apps without them.
 
 On **touch tablets**, which keep the desktop layout, the splitters between the
 filters, the torrent list and the details can be dragged with a finger: their touch

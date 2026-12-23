@@ -29,6 +29,59 @@
         ]
     },
     {
+        "name": "search-filters",
+        "steps": [
+            {
+                "js": "document.getElementById('searchTabLink').click()"
+            },
+            {
+                "wait": 1500
+            },
+            {
+                "js": "document.getElementById('searchPattern').value = 'ubuntu'; qBittorrent.Search.startStopSearch()"
+            },
+            {
+                "wait": 5000
+            },
+            {
+                "eval": "(() => { const shown = ['categorySelect', 'pluginsSelect', 'searchResultsFilters', 'manageSearchPlugins', 'toolbarButtons', 'desktopFooter'].filter((id) => document.getElementById(id).checkVisibility()); if (shown.length > 0) throw new Error(`shown: ${shown.join(', ')}`); const height = document.getElementById('searchResultsTableDiv').clientHeight; if (height < (window.innerHeight * 0.6)) throw new Error(`the results are only ${height}px high`); const tabs = document.querySelectorAll('#searchTabs li').length; if (document.getElementById('searchTabsToolbar').checkVisibility() !== (tabs > 1)) throw new Error(`wrong tab row for ${tabs} searches`); return [height, tabs]; })()"
+            },
+            {
+                "tap": "#mobileSearchFiltersButton"
+            },
+            {
+                "wait": 300
+            },
+            {
+                "eval": "(() => { const hidden = ['categorySelect', 'pluginsSelect', 'searchInNameFilter', 'searchInTorrentName', 'searchMinSeedsFilter', 'searchMaxSizePrefix', 'searchTabsToolbar', 'manageSearchPlugins'].filter((id) => !document.getElementById(id).checkVisibility()); if (hidden.length > 0) throw new Error(`hidden: ${hidden.join(', ')}`); return document.getElementById('mobileSearchFiltersButton').getAttribute('aria-expanded'); })()"
+            },
+            {
+                "js": "const input = document.getElementById('searchMinSeedsFilter'); input.value = 90; input.onchange()"
+            },
+            {
+                "wait": 500
+            },
+            {
+                "shot": "open"
+            },
+            {
+                "tap": "#mobileSearchFiltersButton"
+            },
+            {
+                "wait": 300
+            },
+            {
+                "eval": "(() => { if (!document.getElementById('mobileSearchFiltersButton').classList.contains('mobileFiltersActive')) throw new Error('no dot although results are filtered'); if (document.getElementById('categorySelect').checkVisibility()) throw new Error('still open'); document.getElementById('transfersTabLink').click(); return true; })()"
+            },
+            {
+                "wait": 500
+            },
+            {
+                "eval": "(() => { if (!document.getElementById('toolbarButtons').checkVisibility() || !document.getElementById('desktopFooter').checkVisibility()) throw new Error('the toolbar or the status bar is missing on the Transfers tab'); return true; })()"
+            }
+        ]
+    },
+    {
         "name": "search-quick-download",
         "steps": [
             {
