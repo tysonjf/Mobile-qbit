@@ -19,6 +19,8 @@ layout:
 What changes on a phone:
 
 * **Menu** button (☰) opens File / Edit / View / Tools / Help as a drop-down panel.
+* **Skins**: six looks at the end of the menu, one tap changes the colors. *Default* follows
+  the color scheme of the options, the choice is kept per browser.
 * **Filter** button opens the status / category / tag / tracker filters as a drawer.
   Picking a filter closes it again.
 * Both also work with a keyboard (e.g. on a tablet): focus moves into the panel, Tab
@@ -162,6 +164,7 @@ The first commit of this repository is the unmodified WebUI of qBittorrent v5.2.
   full height details, RSS pages, the ⋮ button of torrent cards, no browser menus
   for buttons and icons on a long press, fitting MochaUI windows into the screen,
   card row height for the virtual list option.
+* `private/css/style.css`, `private/scripts/color-scheme.js`: the skins.
 * `private/index.html`: menu/filter buttons, a wrapper around the toolbar buttons,
   loads `mobile.css` and `mobile.js`.
 * `private/*.html` dialog pages: load `mobile.css`.
