@@ -18,6 +18,8 @@
 #   /download/<tag>/<file>                     release files, like
 #                                              github.com/<owner>/<repo>/releases/download
 #   /control/latest/<tag>                      changes which release is the latest
+#   /control/newer/<0|1|2>                     the same, by how many releases it is newer than
+#                                              the installed one (doesn't depend on the version)
 #   /control/fail/<0|1>                        makes the web seed answer 404
 #
 # It also exports the installed version to dev/.cache/fake-github/install, the
@@ -150,6 +152,9 @@ class Handler(BaseHTTPRequestHandler):
         path = urllib.parse.unquote(self.path.split("?", 1)[0])
         if match := re.fullmatch(r"/control/latest/(v[\w.-]+)", path):
             Handler.latest = match[1]
+            return self.send_json(200, {"latest": Handler.latest})
+        if match := re.fullmatch(r"/control/newer/([012])", path):
+            Handler.latest = self.tags[int(match[1])]
             return self.send_json(200, {"latest": Handler.latest})
         if match := re.fullmatch(r"/control/fail/([01])", path):
             Handler.fail_webseed = match[1] == "1"

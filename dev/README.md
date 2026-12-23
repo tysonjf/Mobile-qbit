@@ -142,7 +142,8 @@ exports the first one to `.cache/fake-github/install`. The scenarios then
 qBittorrent itself downloads the releases from the fake server: their torrents name
 it as the web seed. `http://127.0.0.1:8098/control/fail/1` makes the web seed fail
 (the updater gives up after two minutes without progress), `/control/fail/0` ends
-that, and `/control/latest/<tag>` changes which release is the latest one.
+that, and `/control/latest/<tag>` changes which release is the latest one
+(`/control/newer/1` or `/2`: the first or second one after the installed version).
 
 Restart `fake-github.py` to test changed code: it rebuilds everything, and deletes
 `.cache/fake-github`, so make sure qBittorrent doesn't use a folder in there at that
