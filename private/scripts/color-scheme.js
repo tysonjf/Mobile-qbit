@@ -32,6 +32,9 @@ window.qBittorrent ??= {};
 window.qBittorrent.ColorScheme ??= (() => {
     const exports = () => {
         return {
+            getSkin,
+            setSkin,
+            skins,
             update,
         };
     };
@@ -39,8 +42,51 @@ window.qBittorrent.ColorScheme ??= (() => {
     const colorSchemeQuery = window.matchMedia("(prefers-color-scheme: dark)");
     const clientData = window.parent.qBittorrent.ClientData;
 
+    // Skins (style.css): each has its own colors and is either light or dark, whatever the
+    // color scheme is set to. Saved in this browser, so every device can have its own.
+    const SKIN_KEY = "qbt_mobileSkin";
+    const skins = Object.freeze({
+        midnight: { isDark: true },
+        ocean: { isDark: true },
+        grape: { isDark: true },
+        forest: { isDark: true },
+        sand: { isDark: false }
+    });
+
+    // "" is the default look, which follows the color scheme
+    const getSkin = () => {
+        try {
+            const skin = localStorage.getItem(SKIN_KEY) ?? "";
+            return Object.hasOwn(skins, skin) ? skin : "";
+        }
+        catch {
+            return "";
+        }
+    };
+
+    const setSkin = (skin) => {
+        try {
+            if (skin === "")
+                localStorage.removeItem(SKIN_KEY);
+            else
+                localStorage.setItem(SKIN_KEY, skin);
+        }
+        catch (error) {
+            console.error(error);
+        }
+        update();
+    };
+
     const update = () => {
         const root = document.documentElement;
+        const skin = getSkin();
+        if (skin !== "") {
+            root.dataset.skin = skin;
+            root.classList.toggle("dark", skins[skin].isDark);
+            return;
+        }
+        delete root.dataset.skin;
+
         const colorScheme = clientData.get("color_scheme");
         const validScheme = (colorScheme === "light") || (colorScheme === "dark");
         const isDark = colorSchemeQuery.matches;
@@ -48,6 +94,11 @@ window.qBittorrent.ColorScheme ??= (() => {
     };
 
     colorSchemeQuery.addEventListener("change", update);
+    // changed in the main window or in another tab
+    window.addEventListener("storage", (event) => {
+        if (event.key === SKIN_KEY)
+            update();
+    });
     // Apply immediately: framed windows already have parent's ClientData loaded;
     // main window falls back to system preference until client.js calls update() after fetch
     update();

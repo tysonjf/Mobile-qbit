@@ -23,6 +23,7 @@
 #mobileSearchFiltersButton,
 #mobileSelectButton,
 #mobileSelectionBar,
+#mobileSkins,
 .mobileMoreCell,
 .mobileSwitchCell {
     display: none;
@@ -773,6 +774,75 @@
         align-items: center;
         display: flex;
         flex: 1;
+    }
+
+    /* skins: a sample of each one's colors and its name */
+    #mobileSkins {
+        border-top: 1px solid var(--color-border-default);
+        display: grid;
+        gap: 4px;
+        grid-template-columns: repeat(3, 1fr);
+        padding: 8px;
+    }
+
+    #mobileSkins button {
+        align-items: center;
+        background: none;
+        border: 2px solid transparent;
+        border-radius: 8px;
+        color: var(--color-text-default);
+        display: flex;
+        flex-direction: column;
+        font-size: 13px;
+        gap: 4px;
+        min-height: 58px;
+        padding: 5px 2px;
+    }
+
+    #mobileSkins button[aria-pressed="true"] {
+        border-color: var(--color-accent-blue);
+        font-weight: bold;
+    }
+
+    #mobileSkins button::before {
+        --skin-back: hsl(0deg 0% 94%);
+        --skin-accent: hsl(210deg 65% 55%);
+
+        background: linear-gradient(
+            135deg,
+            var(--skin-back) 50%,
+            var(--skin-accent) 50%
+        );
+        border: 1px solid var(--color-border-default);
+        border-radius: 50%;
+        content: "";
+        height: 26px;
+        width: 26px;
+    }
+
+    #mobileSkins button[data-skin-name="midnight"]::before {
+        --skin-back: hsl(0deg 0% 0%);
+        --skin-accent: hsl(210deg 42% 48%);
+    }
+
+    #mobileSkins button[data-skin-name="ocean"]::before {
+        --skin-back: hsl(215deg 32% 14%);
+        --skin-accent: hsl(193deg 60% 45%);
+    }
+
+    #mobileSkins button[data-skin-name="grape"]::before {
+        --skin-back: hsl(255deg 25% 14%);
+        --skin-accent: hsl(265deg 60% 62%);
+    }
+
+    #mobileSkins button[data-skin-name="forest"]::before {
+        --skin-back: hsl(155deg 22% 12%);
+        --skin-accent: hsl(150deg 42% 42%);
+    }
+
+    #mobileSkins button[data-skin-name="sand"]::before {
+        --skin-back: hsl(38deg 40% 89%);
+        --skin-accent: hsl(16deg 55% 50%);
     }
 
     #desktopNavbar .MyMenuIcon {

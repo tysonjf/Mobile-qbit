@@ -533,7 +533,7 @@
 
             const articleDescription = article.description;
             if (articleDescription !== undefined) {
-                const rootColor = document.documentElement.classList.contains("dark") ? "class='dark'" : "";
+                const rootColor = `${document.documentElement.classList.contains("dark") ? "class='dark'" : ""} data-skin="${window.qBittorrent.ColorScheme.getSkin()}"`;
 
                 // Place in iframe with sandbox attribute to prevent js execution
                 const iframeElement = document.createElement("iframe");

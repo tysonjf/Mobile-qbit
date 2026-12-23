@@ -113,7 +113,7 @@
                 "press": "Shift+Tab"
             },
             {
-                "eval": "(() => { const active = document.activeElement; if (!(active === [...document.querySelectorAll('#desktopNavbar > ul > li > a')].at(-1))) throw new Error(`Shift+Tab on the first entry did not go to the last one (focus: ${active.id || active.tagName} \"${active.textContent.trim().slice(0, 30)}\")`); return document.activeElement.textContent.trim().slice(0, 40); })()"
+                "eval": "(() => { const active = document.activeElement; if (!(active === document.querySelector('#mobileSkins button:last-child'))) throw new Error(`Shift+Tab on the first entry did not go to the last one (focus: ${active.id || active.tagName} \"${active.textContent.trim().slice(0, 30)}\")`); return document.activeElement.textContent.trim().slice(0, 40); })()"
             },
             {
                 "press": "Tab"
