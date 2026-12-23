@@ -385,7 +385,23 @@
 @media (width <= 767px), (pointer: coarse) and (height <= 500px) {
     :root {
         --mobile-bar-height: 46px;
+        --mobile-bottom-inset: env(safe-area-inset-bottom, 0px);
         --mobile-touch-size: 40px;
+    }
+
+    /*
+     * iOS apps on the home screen: the page reaches the bottom of the screen, but the
+     * safe area can be reported as 0. Keep the home indicator off the status bar.
+     */
+    @supports (-webkit-touch-callout: none) {
+        @media (display-mode: standalone) and (orientation: portrait) {
+            :root {
+                --mobile-bottom-inset: max(
+                    env(safe-area-inset-bottom, 0px),
+                    20px
+                );
+            }
+        }
     }
 
     #desktop {
@@ -394,12 +410,34 @@
 
     /* Header ------------------------------------------------------------ */
 
+    /*
+     * Since iOS 26 the system blurs the top and bottom edges of home screen apps, unless
+     * a fixed, opaque box as wide as the screen is there. So the header and the status bar
+     * (#desktopFooterWrapper) are fixed; mobile.js sets the header's height.
+     */
     #desktopHeader {
         align-items: center;
         background-color: var(--color-background-default);
         display: flex;
         flex-wrap: wrap;
-        position: relative;
+        left: 0;
+        position: fixed;
+        top: 0;
+        width: 100%;
+    }
+
+    /* above the backdrop: a fixed box is a stacking context of its own */
+    #desktopHeader:has(#desktopNavbar.mobileOpen) {
+        z-index: 8100;
+    }
+
+    #desktopHeader:has(#desktopNavbar.mobileOpen)
+        > :not(#mobileBar, #desktopNavbar) {
+        pointer-events: none;
+    }
+
+    #pageWrapper {
+        top: var(--mobile-header-height, 0);
     }
 
     #mobileBar {
@@ -773,7 +811,7 @@
         display: block;
         height: auto !important;
         left: 0;
-        padding-bottom: env(safe-area-inset-bottom);
+        padding-bottom: var(--mobile-bottom-inset);
         position: fixed;
         top: 0;
         transform: translateX(-105%);
@@ -1939,15 +1977,27 @@
 
     /* Status bar ------------------------------------------------------------- */
 
-    #desktopFooterWrapper,
-    #desktopFooter {
-        height: 34px;
+    #desktopFooterWrapper {
+        background-color: var(--color-background-primary);
+        height: auto;
+        padding-bottom: var(--mobile-bottom-inset);
+        position: fixed;
+    }
+
+    /* only the strip below the status bar is left when it's hidden */
+    #desktopFooterWrapper.invisible {
+        display: block;
+    }
+
+    #desktopFooterWrapper.invisible #desktopFooter {
+        display: none;
     }
 
     #desktopFooter {
         align-items: center;
         display: flex;
         font-size: 12px;
+        height: 34px;
         padding: 0 4px;
         scrollbar-width: none;
     }
@@ -2063,7 +2113,7 @@
         max-height: 75dvh !important;
         overflow: hidden auto;
         overscroll-behavior: contain;
-        padding: 6px 0 calc(6px + env(safe-area-inset-bottom));
+        padding: 6px 0 calc(6px + var(--mobile-bottom-inset));
         position: fixed !important;
         right: 0;
         top: auto !important;
@@ -2373,7 +2423,7 @@
      * on the other tabs, and #mobileSearchFiltersButton (mobile.js) shows the rest.
      */
     body:has(#searchTabColumn:not(.invisible))
-        :is(#toolbarButtons, #desktopFooterWrapper) {
+        :is(#toolbarButtons, #desktopFooter) {
         display: none !important;
     }
 
@@ -3306,7 +3356,6 @@
         padding-top: 4px;
     }
 
-    #desktopFooterWrapper,
     #desktopFooter {
         height: 30px;
     }

@@ -36,6 +36,7 @@
  *  - the download and "More actions" buttons of the search result cards
  *  - the button that shows the options and filters of the Search tab
  *  - the RSS tab as pages: feeds, articles of a feed, an article
+ *  - the space for the fixed header
  *  - the browser's theme color (status bar of the app added to the home screen)
  *  - column names for the cards of the Trackers and Peers tabs
  */
@@ -421,6 +422,16 @@ window.qBittorrent.Mobile ??= (() => {
         event.preventDefault();
     };
 
+    /* Header */
+
+    // The header is fixed in the phone layout (see mobile.css), the page starts below it
+    const setupHeaderHeight = () => {
+        const header = document.getElementById("desktopHeader");
+        new ResizeObserver(() => {
+            document.documentElement.style.setProperty("--mobile-header-height", `${header.offsetHeight}px`);
+        }).observe(header);
+    };
+
     /* Theme color */
 
     // The theme-color meta tags follow the system's color scheme. The WebUI can be
@@ -537,7 +548,10 @@ window.qBittorrent.Mobile ??= (() => {
         const { contentWrapperEl, windowEl } = instance;
         const requested = instance.mobileRequestedSize;
         const viewportWidth = document.documentElement.clientWidth;
-        const viewportHeight = window.innerHeight;
+        // without the strip for the home indicator (see mobile.css)
+        const footer = document.getElementById("desktopFooterWrapper");
+        const bottomInset = (footer !== null) ? (Number.parseFloat(window.getComputedStyle(footer).paddingBottom) || 0) : 0;
+        const viewportHeight = window.innerHeight - bottomInset;
 
         if (!isMobileLayout()) {
             if (!instance.isMobileFitted)
@@ -963,6 +977,7 @@ window.qBittorrent.Mobile ??= (() => {
                 setupFiltersDrawer();
                 setupDetailsPanel();
                 setupTorrentSelection();
+                setupHeaderHeight();
                 setupThemeColor();
             });
         }

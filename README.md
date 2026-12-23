@@ -78,7 +78,8 @@ shows the login page instead of the last data.
 
 **Add to Home Screen** (Safari, Chrome) gives the WebUI the qBittorrent icon and opens
 it like an app (see [Step 3](INSTALL.md#step-3-open-it-on-your-phone) of the
-installation guide).
+installation guide). On phones the header and the status bar are solid, fixed bars, because
+iOS 26 and later blur the top and bottom edges of home screen apps without them.
 
 On **touch tablets**, which keep the desktop layout, the splitters between the
 filters, the torrent list and the details can be dragged with a finger: their touch
