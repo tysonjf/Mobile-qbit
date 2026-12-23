@@ -91,6 +91,10 @@ const checkLayout = () => {
         const { left, top, right, bottom } = visibleRect(control);
         if (((right - left) < 8) || ((bottom - top) < 8))
             continue;
+        // mostly scrolled out: what is left may only be the edge that touches its neighbour
+        const { height, width } = control.getBoundingClientRect();
+        if (((right - left) < (width * 0.6)) || ((bottom - top) < (height * 0.6)))
+            continue;
 
         const x = (left + right) / 2;
         const y = (top + bottom) / 2;
