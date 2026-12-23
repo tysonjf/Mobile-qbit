@@ -1,0 +1,163 @@
+[
+    {
+        "name": "skins",
+        "steps": [
+            {
+                "tap": "#mobileMenuButton"
+            },
+            {
+                "wait": 400
+            },
+            {
+                "tap": "#mobileSkins [data-skin-name='midnight']"
+            },
+            {
+                "wait": 300
+            },
+            {
+                "shot": "midnight-menu"
+            },
+            {
+                "tap": "#mobileMenuButton"
+            },
+            {
+                "wait": 400
+            },
+            {
+                "shot": "midnight"
+            },
+            {
+                "tap": "#mobileMenuButton"
+            },
+            {
+                "wait": 400
+            },
+            {
+                "tap": "#mobileSkins [data-skin-name='ocean']"
+            },
+            {
+                "wait": 300
+            },
+            {
+                "shot": "ocean-menu"
+            },
+            {
+                "tap": "#mobileMenuButton"
+            },
+            {
+                "wait": 400
+            },
+            {
+                "shot": "ocean"
+            },
+            {
+                "tap": "#mobileMenuButton"
+            },
+            {
+                "wait": 400
+            },
+            {
+                "tap": "#mobileSkins [data-skin-name='grape']"
+            },
+            {
+                "wait": 300
+            },
+            {
+                "shot": "grape-menu"
+            },
+            {
+                "tap": "#mobileMenuButton"
+            },
+            {
+                "wait": 400
+            },
+            {
+                "shot": "grape"
+            },
+            {
+                "tap": "#mobileMenuButton"
+            },
+            {
+                "wait": 400
+            },
+            {
+                "tap": "#mobileSkins [data-skin-name='forest']"
+            },
+            {
+                "wait": 300
+            },
+            {
+                "shot": "forest-menu"
+            },
+            {
+                "tap": "#mobileMenuButton"
+            },
+            {
+                "wait": 400
+            },
+            {
+                "shot": "forest"
+            },
+            {
+                "tap": "#mobileMenuButton"
+            },
+            {
+                "wait": 400
+            },
+            {
+                "tap": "#mobileSkins [data-skin-name='sand']"
+            },
+            {
+                "wait": 300
+            },
+            {
+                "shot": "sand-menu"
+            },
+            {
+                "tap": "#mobileMenuButton"
+            },
+            {
+                "wait": 400
+            },
+            {
+                "shot": "sand"
+            },
+            {
+                "js": "document.getElementById('preferencesLink').click()"
+            },
+            {
+                "wait": 1500
+            },
+            {
+                "shot": "sand-options"
+            },
+            {
+                "js": "location.reload()"
+            },
+            {
+                "wait": 2500
+            },
+            {
+                "eval": "(() => { const skin = document.documentElement.dataset.skin; if ((skin !== 'sand') || document.documentElement.classList.contains('dark')) throw new Error(`skin ${skin} after reloading`); return skin; })()"
+            },
+            {
+                "tap": "#mobileMenuButton"
+            },
+            {
+                "wait": 400
+            },
+            {
+                "tap": "#mobileSkins [data-skin-name='']"
+            },
+            {
+                "wait": 300
+            },
+            {
+                "eval": "(() => { if (document.documentElement.dataset.skin !== undefined) throw new Error('the skin is still set'); return 'default'; })()"
+            },
+            {
+                "shot": "default-menu"
+            }
+        ]
+    }
+]

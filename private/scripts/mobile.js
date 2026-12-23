@@ -39,6 +39,7 @@
  *  - the space for the fixed header, and fitting the page between it and the status bar
  *  - scrolling the page back after the keyboard of an iPhone closes
  *  - the browser's theme color (status bar of the app added to the home screen)
+ *  - the skins in the menu
  *  - column names for the cards of the Trackers and Peers tabs
  */
 
@@ -473,8 +474,47 @@ window.qBittorrent.Mobile ??= (() => {
         };
 
         // color-scheme.js toggles the "dark" class
-        new MutationObserver(update).observe(document.documentElement, { attributeFilter: ["class"] });
+        new MutationObserver(update).observe(document.documentElement, { attributeFilter: ["class", "data-skin"] });
         update();
+    };
+
+    /* Skins */
+
+    // A row of colors at the end of the menu, one tap changes the look
+    const setupSkins = () => {
+        const { ColorScheme } = window.qBittorrent;
+        const names = {
+            "": "QBT_TR(Default)QBT_TR[CONTEXT=MobileSkin]",
+            "midnight": "QBT_TR(Midnight)QBT_TR[CONTEXT=MobileSkin]",
+            "ocean": "QBT_TR(Ocean)QBT_TR[CONTEXT=MobileSkin]",
+            "grape": "QBT_TR(Grape)QBT_TR[CONTEXT=MobileSkin]",
+            "forest": "QBT_TR(Forest)QBT_TR[CONTEXT=MobileSkin]",
+            "sand": "QBT_TR(Sand)QBT_TR[CONTEXT=MobileSkin]"
+        };
+        const list = document.createElement("div");
+        list.id = "mobileSkins";
+        list.setAttribute("role", "group");
+        list.setAttribute("aria-label", "QBT_TR(Skin)QBT_TR[CONTEXT=MobileSkin]");
+
+        const update = () => {
+            const current = ColorScheme.getSkin();
+            for (const button of list.children)
+                button.setAttribute("aria-pressed", String(button.dataset.skinName === current));
+        };
+        for (const skin of ["", ...Object.keys(ColorScheme.skins)]) {
+            const button = document.createElement("button");
+            button.type = "button";
+            button.dataset.skinName = skin;
+            button.textContent = names[skin];
+            button.addEventListener("click", (event) => {
+                event.stopPropagation(); // the menu stays open, to try several
+                ColorScheme.setSkin(skin);
+                update();
+            });
+            list.append(button);
+        }
+        update();
+        document.getElementById("desktopNavbar").append(list);
     };
 
     /* Search plugins window */
@@ -1006,6 +1046,7 @@ window.qBittorrent.Mobile ??= (() => {
                 setupHeaderHeight();
                 setupKeyboard();
                 setupThemeColor();
+                setupSkins();
             });
         }
     };

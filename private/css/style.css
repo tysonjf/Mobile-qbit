@@ -63,6 +63,69 @@
     }
 }
 
+/*
+ * Skins of Mobile-qbit, picked in the menu (color-scheme.js). Each one is either light or
+ * dark, and only changes the colors that differ from that color scheme.
+ */
+
+:root[data-skin="midnight"] {
+    --color-background-primary: hsl(0deg 0% 0%);
+    --color-background-popup: hsl(0deg 0% 9%);
+    --color-background-default: hsl(0deg 0% 11%);
+    --color-border-default: hsl(0deg 0% 22%);
+}
+
+:root[data-skin="ocean"] {
+    --color-accent-blue: hsl(193deg 60% 38%);
+    --color-text-blue: hsl(193deg 60% 68%);
+    --color-text-default: hsl(210deg 34% 91%);
+    --color-background-primary: hsl(215deg 32% 14%);
+    --color-background-blue: hsl(193deg 60% 34%);
+    --color-background-popup: hsl(215deg 28% 21%);
+    --color-background-default: hsl(215deg 27% 24%);
+    --color-border-blue: hsl(193deg 50% 45%);
+    --color-border-default: hsl(215deg 22% 35%);
+}
+
+:root[data-skin="grape"] {
+    --color-accent-blue: hsl(265deg 60% 62%);
+    --color-text-blue: hsl(265deg 90% 80%);
+    --color-text-default: hsl(260deg 30% 93%);
+    --color-background-primary: hsl(255deg 25% 11%);
+    --color-background-blue: hsl(265deg 48% 52%);
+    --color-background-popup: hsl(255deg 22% 19%);
+    --color-background-default: hsl(255deg 21% 22%);
+    --color-background-hover: hsl(320deg 50% 50%);
+    --color-border-blue: hsl(265deg 45% 60%);
+    --color-border-default: hsl(255deg 17% 34%);
+}
+
+:root[data-skin="forest"] {
+    --color-accent-blue: hsl(150deg 42% 38%);
+    --color-text-blue: hsl(150deg 50% 65%);
+    --color-text-default: hsl(120deg 15% 91%);
+    --color-background-primary: hsl(155deg 22% 9%);
+    --color-background-blue: hsl(150deg 45% 31%);
+    --color-background-popup: hsl(155deg 18% 17%);
+    --color-background-default: hsl(155deg 17% 20%);
+    --color-border-blue: hsl(150deg 35% 42%);
+    --color-border-default: hsl(155deg 13% 32%);
+}
+
+:root[data-skin="sand"] {
+    --color-accent-blue: hsl(16deg 60% 45%);
+    --color-text-blue: hsl(16deg 70% 42%);
+    --color-text-disabled: hsl(33deg 12% 52%);
+    --color-text-default: hsl(28deg 25% 24%);
+    --color-background-primary: hsl(40deg 55% 96%);
+    --color-background-blue: hsl(16deg 55% 47%);
+    --color-background-popup: hsl(40deg 60% 98%);
+    --color-background-default: hsl(38deg 40% 89%);
+    --color-background-hover: hsl(16deg 60% 50%);
+    --color-border-blue: hsl(16deg 45% 45%);
+    --color-border-default: hsl(36deg 28% 78%);
+}
+
 /* Reset */
 
 *,
