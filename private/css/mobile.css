@@ -433,14 +433,20 @@
         background-color: var(--color-background-default);
         display: flex;
         flex-wrap: wrap;
+        position: relative;
+    }
+
+    /* only once the script that makes room for it runs, else it would cover the page */
+    .mobileFixedHeader #desktopHeader {
         left: 0;
         position: fixed;
         top: 0;
         width: 100%;
+        z-index: 1; /* above the page, if that scrolls (iOS, with the keyboard open) */
     }
 
     /* above the backdrop: a fixed box is a stacking context of its own */
-    #desktopHeader:has(#desktopNavbar.mobileOpen) {
+    .mobileFixedHeader #desktopHeader:has(#desktopNavbar.mobileOpen) {
         z-index: 8100;
     }
 
@@ -449,8 +455,8 @@
         pointer-events: none;
     }
 
-    #pageWrapper {
-        top: var(--mobile-header-height, 0);
+    .mobileFixedHeader #pageWrapper {
+        top: var(--mobile-header-height);
     }
 
     #mobileBar {

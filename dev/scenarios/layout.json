@@ -1,0 +1,397 @@
+[
+    {
+        "name": "layout-tabs",
+        "steps": [
+            {
+                "wait": 500
+            },
+            {
+                "shot": "details-1"
+            },
+            {
+                "tap": "#propertiesPanel_collapseToggle"
+            },
+            {
+                "wait": 600
+            },
+            {
+                "shot": "details-2"
+            },
+            {
+                "js": "document.getElementById('searchTabLink').click()"
+            },
+            {
+                "wait": 1200
+            },
+            {
+                "shot": "search"
+            },
+            {
+                "js": "document.getElementById('rssTabLink').click()"
+            },
+            {
+                "wait": 1200
+            },
+            {
+                "shot": "rss"
+            },
+            {
+                "js": "document.getElementById('transfersTabLink').click()"
+            },
+            {
+                "wait": 1200
+            },
+            {
+                "shot": "transfers"
+            },
+            {
+                "tap": "#propertiesPanel_collapseToggle"
+            },
+            {
+                "wait": 600
+            },
+            {
+                "shot": "details-3"
+            },
+            {
+                "js": "document.getElementById('searchTabLink').click()"
+            },
+            {
+                "wait": 1200
+            },
+            {
+                "shot": "search"
+            },
+            {
+                "js": "document.getElementById('rssTabLink').click()"
+            },
+            {
+                "wait": 1200
+            },
+            {
+                "shot": "rss"
+            },
+            {
+                "js": "document.getElementById('transfersTabLink').click()"
+            },
+            {
+                "wait": 1200
+            },
+            {
+                "shot": "transfers"
+            }
+        ]
+    },
+    {
+        "name": "layout-rotate",
+        "steps": [
+            {
+                "js": "document.getElementById('searchTabLink').click()"
+            },
+            {
+                "wait": 1200
+            },
+            {
+                "resize": "rotate"
+            },
+            {
+                "wait": 900
+            },
+            {
+                "shot": "search-1"
+            },
+            {
+                "resize": "rotate"
+            },
+            {
+                "wait": 900
+            },
+            {
+                "shot": "search-2"
+            },
+            {
+                "js": "document.getElementById('rssTabLink').click()"
+            },
+            {
+                "wait": 1200
+            },
+            {
+                "resize": "rotate"
+            },
+            {
+                "wait": 900
+            },
+            {
+                "shot": "rss-1"
+            },
+            {
+                "resize": "rotate"
+            },
+            {
+                "wait": 900
+            },
+            {
+                "shot": "rss-2"
+            },
+            {
+                "js": "document.getElementById('transfersTabLink').click()"
+            },
+            {
+                "wait": 1200
+            },
+            {
+                "resize": "rotate"
+            },
+            {
+                "wait": 900
+            },
+            {
+                "shot": "transfers-1"
+            },
+            {
+                "resize": "rotate"
+            },
+            {
+                "wait": 900
+            },
+            {
+                "shot": "transfers-2"
+            },
+            {
+                "tap": "#mobileDetailsMaximize"
+            },
+            {
+                "wait": 600
+            },
+            {
+                "resize": "rotate"
+            },
+            {
+                "wait": 900
+            },
+            {
+                "shot": "maximized-1"
+            },
+            {
+                "resize": "rotate"
+            },
+            {
+                "wait": 900
+            },
+            {
+                "shot": "maximized-2"
+            },
+            {
+                "tap": "#mobileDetailsMaximize"
+            },
+            {
+                "wait": 600
+            },
+            {
+                "shot": "restored"
+            }
+        ]
+    },
+    {
+        "name": "layout-rotate-window",
+        "steps": [
+            {
+                "js": "document.getElementById('preferencesLink').click()"
+            },
+            {
+                "wait": 2000
+            },
+            {
+                "shot": "1"
+            },
+            {
+                "resize": "rotate"
+            },
+            {
+                "wait": 900
+            },
+            {
+                "shot": "2"
+            },
+            {
+                "resize": "rotate"
+            },
+            {
+                "wait": 900
+            },
+            {
+                "shot": "3"
+            }
+        ]
+    },
+    {
+        "name": "layout-empty",
+        "steps": [
+            {
+                "fill": [
+                    "#torrentsFilterInput",
+                    "no torrent has this name"
+                ]
+            },
+            {
+                "wait": 1200
+            },
+            {
+                "eval": "(() => { const rows = document.querySelectorAll('#torrentsTableDiv tbody tr:not(.invisible)').length; if (rows !== 0) throw new Error(`${rows} rows`); return 'empty'; })()"
+            },
+            {
+                "shot": true
+            }
+        ]
+    },
+    {
+        "name": "layout-select-mode",
+        "steps": [
+            {
+                "tap": "#mobileSelectButton"
+            },
+            {
+                "wait": 500
+            },
+            {
+                "shot": "on"
+            },
+            {
+                "resize": "rotate"
+            },
+            {
+                "wait": 900
+            },
+            {
+                "shot": "rotated"
+            },
+            {
+                "resize": "rotate"
+            },
+            {
+                "wait": 900
+            },
+            {
+                "js": "qBittorrent.Mobile; document.querySelector('#mobileSelectionBar button').click()"
+            },
+            {
+                "wait": 500
+            },
+            {
+                "shot": "off"
+            }
+        ]
+    },
+    {
+        "name": "layout-keyboard",
+        "steps": [
+            {
+                "tap": "#torrentsFilterInput"
+            },
+            {
+                "js": "window.scrollTo(0, 0)"
+            },
+            {
+                "resize": [
+                    390,
+                    430
+                ]
+            },
+            {
+                "wait": 700
+            },
+            {
+                "shot": "filter"
+            },
+            {
+                "resize": [
+                    390,
+                    797
+                ]
+            },
+            {
+                "wait": 700
+            },
+            {
+                "shot": "filter-closed"
+            },
+            {
+                "js": "document.getElementById('searchTabLink').click()"
+            },
+            {
+                "wait": 1200
+            },
+            {
+                "tap": "#searchPattern"
+            },
+            {
+                "resize": [
+                    390,
+                    430
+                ]
+            },
+            {
+                "wait": 700
+            },
+            {
+                "shot": "search"
+            },
+            {
+                "resize": [
+                    390,
+                    797
+                ]
+            },
+            {
+                "wait": 700
+            },
+            {
+                "shot": "search-closed"
+            },
+            {
+                "js": "document.body.style.minHeight = '1200px'; document.documentElement.style.overflow = 'auto'; window.scrollTo(0, 200)"
+            },
+            {
+                "js": "document.getElementById('searchPattern').focus(); document.getElementById('searchPattern').blur()"
+            },
+            {
+                "wait": 400
+            },
+            {
+                "eval": "(() => { if (window.scrollY !== 0) throw new Error(`the page stays scrolled by ${window.scrollY}px`); return 'scrolled back'; })()"
+            }
+        ]
+    },
+    {
+        "name": "layout-more-actions",
+        "steps": [
+            {
+                "js": "torrentsTable.deselectAll(); torrentsTable.selectRow(document.querySelectorAll('#torrentsTableDiv tbody tr')[1].rowId)"
+            },
+            {
+                "wait": 500
+            },
+            {
+                "js": "document.getElementById('transfersTabLink').click()"
+            },
+            {
+                "tap": "#torrentsTableDiv tbody tr:nth-child(3) .mobileMoreButton"
+            },
+            {
+                "wait": 500
+            },
+            {
+                "shot": "menu"
+            },
+            {
+                "resize": "rotate"
+            },
+            {
+                "wait": 900
+            },
+            {
+                "shot": "rotated"
+            }
+        ]
+    }
+]

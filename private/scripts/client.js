@@ -190,7 +190,7 @@ window.qBittorrent.Client ??= (() => {
         const shouldFetchMetadata = !shared && (metadata === undefined);
 
         const params = {
-            v: "${CACHEID}",
+            v: "${CACHEID}_1_3_1",
             source: source,
             fetch: shouldFetchMetadata,
             windowId: id,
@@ -240,7 +240,7 @@ window.qBittorrent.Client ??= (() => {
             const id = "confirmAddTorrentsPage";
             const contentURL = new URL("confirmaddtorrents.html", window.location);
             contentURL.search = new URLSearchParams({
-                v: "${CACHEID}",
+                v: "${CACHEID}_1_3_1",
                 count: count
             });
 
@@ -577,7 +577,7 @@ window.addEventListener("DOMContentLoaded", async (event) => {
             left: 0
         },
         loadMethod: "xhr",
-        contentURL: "views/filters.html?v=${CACHEID}",
+        contentURL: "views/filters.html?v=${CACHEID}_1_3_1",
         onContentLoaded: () => {
             highlightSelectedStatus();
         },
@@ -1665,9 +1665,9 @@ window.addEventListener("DOMContentLoaded", async (event) => {
                 left: 0
             },
             loadMethod: "xhr",
-            contentURL: "views/search.html?v=${CACHEID}",
+            contentURL: "views/search.html?v=${CACHEID}_1_3_1",
             require: {
-                js: ["scripts/search.js?v=${CACHEID}"],
+                js: ["scripts/search.js?v=${CACHEID}_1_3_1"],
                 onload: () => {
                     isSearchPanelLoaded = true;
                 },
@@ -1690,7 +1690,7 @@ window.addEventListener("DOMContentLoaded", async (event) => {
                 left: 0
             },
             loadMethod: "xhr",
-            contentURL: "views/rss.html?v=${CACHEID}",
+            contentURL: "views/rss.html?v=${CACHEID}_1_3_1",
             onContentLoaded: () => {
                 isRssPanelLoaded = true;
             },
@@ -1712,15 +1712,15 @@ window.addEventListener("DOMContentLoaded", async (event) => {
                 left: 0
             },
             loadMethod: "xhr",
-            contentURL: "views/log.html?v=${CACHEID}",
+            contentURL: "views/log.html?v=${CACHEID}_1_3_1",
             require: {
-                css: ["css/vanillaSelectBox.css?v=${CACHEID}"],
-                js: ["scripts/lib/vanillaSelectBox.js?v=${CACHEID}"],
+                css: ["css/vanillaSelectBox.css?v=${CACHEID}_1_3_1"],
+                js: ["scripts/lib/vanillaSelectBox.js?v=${CACHEID}_1_3_1"],
                 onload: () => {
                     isLogPanelLoaded = true;
                 },
             },
-            tabsURL: "views/logTabs.html?v=${CACHEID}",
+            tabsURL: "views/logTabs.html?v=${CACHEID}_1_3_1",
             tabsOnload: () => {
                 MochaUI.initializeTabs("panelTabs");
 
@@ -1762,7 +1762,7 @@ window.addEventListener("DOMContentLoaded", async (event) => {
             left: 0
         },
         loadMethod: "xhr",
-        contentURL: "views/transferlist.html?v=${CACHEID}",
+        contentURL: "views/transferlist.html?v=${CACHEID}_1_3_1",
         onContentLoaded: () => {
             handleDownloadParam();
             updateMainData();
@@ -1789,14 +1789,14 @@ window.addEventListener("DOMContentLoaded", async (event) => {
             bottom: 0,
             left: 0
         },
-        contentURL: "views/properties.html?v=${CACHEID}",
+        contentURL: "views/properties.html?v=${CACHEID}_1_3_1",
         require: {
             js: [
-                "scripts/prop-general.js?v=${CACHEID}",
-                "scripts/prop-trackers.js?v=${CACHEID}",
-                "scripts/prop-peers.js?v=${CACHEID}",
-                "scripts/prop-webseeds.js?v=${CACHEID}",
-                "scripts/prop-files.js?v=${CACHEID}"
+                "scripts/prop-general.js?v=${CACHEID}_1_3_1",
+                "scripts/prop-trackers.js?v=${CACHEID}_1_3_1",
+                "scripts/prop-peers.js?v=${CACHEID}_1_3_1",
+                "scripts/prop-webseeds.js?v=${CACHEID}_1_3_1",
+                "scripts/prop-files.js?v=${CACHEID}_1_3_1"
             ],
             onload: () => {
                 updatePropertiesPanel = () => {
@@ -1820,7 +1820,7 @@ window.addEventListener("DOMContentLoaded", async (event) => {
                 };
             }
         },
-        tabsURL: "views/propertiesToolbar.html?v=${CACHEID}",
+        tabsURL: "views/propertiesToolbar.html?v=${CACHEID}_1_3_1",
         tabsOnload: () => {}, // must be included, otherwise panel won't load properly
         onContentLoaded: function() {
             this.panelHeaderCollapseBoxEl.addEvent("click", (event) => {

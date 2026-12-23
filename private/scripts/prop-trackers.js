@@ -233,7 +233,7 @@ window.qBittorrent.PropTrackers ??= (() => {
             icon: "images/qbittorrent-tray.svg",
             title: "QBT_TR(Add trackers)QBT_TR[CONTEXT=TrackersAdditionDialog]",
             loadMethod: "iframe",
-            contentURL: `addtrackers.html?v=${CACHEID}&hash=${current_hash}`,
+            contentURL: `addtrackers.html?v=${CACHEID}_1_3_1&hash=${current_hash}`,
             scrollbars: true,
             resizable: false,
             maximizable: false,
@@ -255,7 +255,7 @@ window.qBittorrent.PropTrackers ??= (() => {
         const tracker = torrentTrackersTable.getRow(torrentTrackersTable.getSelectedRowId());
         const contentURL = new URL("edittracker.html", window.location);
         contentURL.search = new URLSearchParams({
-            v: "${CACHEID}",
+            v: "${CACHEID}_1_3_1",
             hash: current_hash,
             url: tracker.full_data.url,
             tier: tracker.full_data.tier

@@ -109,12 +109,26 @@ Continuous integration
   formatting (`js-beautify` must not change anything).
 * **Screenshot tours**: `start-qbittorrent.sh` with the peer, `make-test-data.py`,
   then every scenario file at `390x844` and `844x390`, `tablet.json` at tablet sizes,
-  and `update.json` with `fake-github.py`. A failed step, a page error or sideways
-  scrolling fails the run.
+  and `update.json` with `fake-github.py`, `layout.json` as on an iPhone's home screen,
+  `upgrade-test.js` and `login-test.js`. A failed step, a page error, sideways scrolling
+  or a problem found by [`layout-check.js`](layout-check.js) fails the run.
 
 The screenshots and the logs of qBittorrent and `fake-github.py` are attached to the
 run as the *screenshots* artifact (*Actions* → the run → *Artifacts*). A new
 scenario file in `scenarios/` is picked up without changing the workflow.
+
+Testing the layout, updates and the login
+---
+
+* [`layout-check.js`](layout-check.js) runs at every screenshot of `tour.js`. It finds
+  covered controls, blank gaps between the header, the page and the status bar, windows
+  that reach out of the screen and controls in the strip of the home indicator.
+  `IOS=1 node tour.js scenarios/layout.json 390x797` applies the styles of the app on an
+  iPhone's home screen. iOS's blur and its keyboard can only be seen on an iPhone.
+* `node upgrade-test.js [old] [new]` updates in the same browser profile, with the old
+  files still cached, also when the app is closed halfway.
+* `node login-test.js` checks what the login page says when the server doesn't answer,
+  refuses or bans. It needs the second qbittorrent-nox (port 8081).
 
 Testing the updater
 ---
@@ -157,7 +171,8 @@ if it changes what a release ships (`private/`, `public/` or `translations/`).
 Changes to `dev/`, `tools/`, the workflows or the documentation alone make no
 release. For a release, the [release workflow](../.github/workflows/release.yml)
 raises the version, commits it to [`private/version.json`](../private/version.json)
-as *Release vX.Y.Z*, tags that commit and publishes the release. Which version
+and the URLs of the scripts and styles (`?v=${CACHEID}_1_3_0`, so that browsers don't
+mix the files of two releases) as *Release vX.Y.Z*, tags that commit and publishes the release. Which version
 ([`tools/bump-version.py`](../tools/bump-version.py)):
 
 * **patch** (1.2.3 → 1.2.4) by default: fixes and small changes,
@@ -166,7 +181,7 @@ as *Release vX.Y.Z*, tags that commit and publishes the release. Which version
 * **major** (→ 2.0.0) with the label `major`: big changes, e.g. the port to a new
   qBittorrent version,
 * a version set by hand in `version.json` in the pull request, if it is higher than
-  the last release.
+  the last release. Run `python3 tools/bump-version.py --stamp` after changing it.
 
 Several pull requests merged in a row make one release if they are merged while a
 release is being made; otherwise each makes its own. *Actions → Release → Run
