@@ -258,9 +258,11 @@ window.qBittorrent.MobileUpdate ??= (() => {
     const setLastVersion = (version) => {
         try {
             localStorage.setItem(LAST_VERSION_KEY, version);
+            return true;
         }
         catch {
             // storage may be unavailable, e.g. in private browsing
+            return false;
         }
     };
 
@@ -280,12 +282,16 @@ window.qBittorrent.MobileUpdate ??= (() => {
         if (lastVersion === version)
             return;
 
-        setLastVersion(version);
-        if (lastVersion === null)
+        if (lastVersion === null) {
+            setLastVersion(version);
             return;
+        }
 
+        // stored last: closing the app while it refreshes would otherwise leave a mix of
+        // old and new files. Not stored, reloading would never end.
         await refreshCache();
-        location.reload();
+        if (setLastVersion(version))
+            location.reload();
     };
 
     /* Checking and installing */
@@ -588,7 +594,7 @@ window.qBittorrent.MobileUpdate ??= (() => {
             icon: "images/qbittorrent-tray.svg",
             title: "QBT_TR(Check for WebUI updates)QBT_TR[CONTEXT=MobileUpdate]",
             loadMethod: "xhr",
-            contentURL: "views/mobileupdate.html?v=${CACHEID}",
+            contentURL: "views/mobileupdate.html?v=${CACHEID}_1_3_1",
             maximizable: false,
             padding: 10,
             width: 520,

@@ -7,6 +7,18 @@
         <source>Keep me logged in</source>
         <translation>Nie wylogowuj mnie</translation>
     </message>
+    <message>
+        <source>Logging in...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The login was lost right away. Try again, or allow cookies for this page.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Too many failed logins. Try again later.</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>MainWindow</name>

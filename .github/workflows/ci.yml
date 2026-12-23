@@ -4,8 +4,10 @@ name: CI
 #  - lint: the linters, the formatting and the unit tests of the WebUI, the
 #    checks of "Checks before a PR" in dev/README.md
 #  - tours: the screenshot tours of dev/ against a real qbittorrent-nox, as in
-#    dev/README.md. tour.js fails on page errors, failed steps and sideways
-#    scrolling; the screenshots are uploaded as the "screenshots" artifact.
+#    dev/README.md. tour.js fails on page errors, failed steps, sideways scrolling,
+#    covered controls and blank gaps; upgrade-test.js on old files after an update,
+#    login-test.js on a login page that doesn't say what went wrong. The screenshots
+#    are uploaded as the "screenshots" artifact.
 
 on:
   pull_request:
@@ -71,6 +73,9 @@ jobs:
     steps:
       - name: Check out the repository
         uses: actions/checkout@v4
+        with:
+          # upgrade-test.js updates from the latest release
+          fetch-depth: 0
 
       - name: Set up pnpm
         uses: pnpm/action-setup@v4
@@ -120,6 +125,22 @@ jobs:
           exit $status
 
       # the following steps also run when an earlier tour step failed
+      - name: iPhone home screen app
+        if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
+        run: |
+          status=0
+          IOS=1 node tour.js scenarios/layout.json 320x548,390x797,440x894 || status=1
+          IOS=1 SCHEME=dark node tour.js scenarios/main.json 390x797 || status=1
+          exit $status
+
+      - name: Update with old files in the browser
+        if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
+        run: node upgrade-test.js
+
+      - name: Login page
+        if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
+        run: node login-test.js
+
       - name: Tours at tablet sizes
         if: ${{ !cancelled() && steps.setup.outcome == 'success' && hashFiles('dev/scenarios/tablet.json') != '' }}
         run: |

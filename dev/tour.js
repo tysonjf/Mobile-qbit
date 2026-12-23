@@ -2,8 +2,9 @@
  * Screenshot tour for Mobile-qbit.
  *
  * Opens the WebUI in Chromium for every scenario of a scenario file, runs its
- * steps and takes screenshots. Reports JavaScript errors, failed steps and
- * horizontal overflow of the page.
+ * steps and takes screenshots. Reports JavaScript errors, failed steps, horizontal
+ * overflow of the page and, at every screenshot, the problems layout-check.js finds
+ * (covered controls, blank gaps...).
  *
  * Usage:
  *   node tour.js <scenarios.json> [sizes] [name filter]
@@ -15,6 +16,8 @@
  *   TOUCH=1      a touch screen at every size (e.g. a tablet in landscape),
  *   TOUCH=0      at none
  *   REDUCED_MOTION=1  prefer reduced motion
+ *   IOS=1        the styles of the app on an iPhone's home screen (space for the home
+ *                indicator and the rounded corners), which other browsers don't apply
  *   URL=...      WebUI address, default http://127.0.0.1:8080/
  *
  * Screenshots go to dev/.cache/shots/<size>/<scenario>[-<shot>].png
@@ -38,6 +41,8 @@
  *   { "fill": [selector, text] }
  *   { "press": key }            press a key, e.g. "Tab", "Shift+Tab", "Enter"
  *   { "files": [selector, file, ...] }
+ *   { "resize": [width, height] } or { "resize": "rotate" }
+ *                               the size at the start comes back after the scenario
  *   { "wait": ms }
  *   { "shot": true | "suffix" }
  *
@@ -49,6 +54,7 @@
 
 const fs = require("node:fs");
 const path = require("node:path");
+const { checkLayout } = require("./layout-check.js");
 
 const loadPlaywright = () => {
     try {
@@ -106,6 +112,15 @@ const loadPlaywright = () => {
                     await route.fulfill({ response });
                 });
             }
+            if (process.env.IOS) {
+                await page.route(/\/css\/mobile\.css/, async (route) => {
+                    const response = await route.fetch();
+                    const body = (await response.text())
+                        .replaceAll("@supports (-webkit-touch-callout: none)", "@supports (display: block)")
+                        .replaceAll("(display-mode: standalone) and ", "");
+                    await route.fulfill({ response, body });
+                });
+            }
             await page.goto(scenario.url || process.env.URL || "http://127.0.0.1:8080/", { waitUntil: "load" });
             await page.mouse.move(width - 2, height - 2).catch(() => {});
             await page.waitForTimeout(scenario.initialWait ?? 2000);
@@ -158,11 +173,18 @@ const loadPlaywright = () => {
                         }
                         await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
                     }
+                    if (step.resize) {
+                        const { width: w, height: h } = page.viewportSize();
+                        const [newWidth, newHeight] = (step.resize === "rotate") ? [h, w] : step.resize;
+                        await page.setViewportSize({ width: newWidth, height: newHeight });
+                    }
                     if (step.wait)
                         await page.waitForTimeout(step.wait);
                     if (step.eval)
                         console.log(`  ${scenario.name}: ${JSON.stringify(await page.evaluate(expand(step.eval)))}`);
                     if (step.shot) {
+                        const found = await page.evaluate(checkLayout);
+                        problems.push(...found.map((problem) => `layout${(step.shot === true) ? "" : ` (${step.shot})`}: ${problem}`));
                         const suffix = (step.shot === true) ? "" : `-${step.shot}`;
                         await page.screenshot({ path: path.join(outDir, `${scenario.name}${suffix}.png`) });
                     }

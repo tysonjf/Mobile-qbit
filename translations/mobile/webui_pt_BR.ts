@@ -7,6 +7,18 @@
         <source>Keep me logged in</source>
         <translation>Manter conectado</translation>
     </message>
+    <message>
+        <source>Logging in...</source>
+        <translation>Entrando...</translation>
+    </message>
+    <message>
+        <source>The login was lost right away. Try again, or allow cookies for this page.</source>
+        <translation>O login foi perdido imediatamente. Tente novamente ou permita cookies para esta página.</translation>
+    </message>
+    <message>
+        <source>Too many failed logins. Try again later.</source>
+        <translation>Muitas tentativas de login falharam. Tente novamente mais tarde.</translation>
+    </message>
 </context>
 <context>
     <name>MainWindow</name>

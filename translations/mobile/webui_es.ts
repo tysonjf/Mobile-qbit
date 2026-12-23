@@ -7,6 +7,18 @@
         <source>Keep me logged in</source>
         <translation>Mantener la sesión iniciada</translation>
     </message>
+    <message>
+        <source>Logging in...</source>
+        <translation>Iniciando sesión...</translation>
+    </message>
+    <message>
+        <source>The login was lost right away. Try again, or allow cookies for this page.</source>
+        <translation>La sesión se perdió enseguida. Inténtelo de nuevo o permita las cookies para esta página.</translation>
+    </message>
+    <message>
+        <source>Too many failed logins. Try again later.</source>
+        <translation>Demasiados inicios de sesión fallidos. Inténtelo más tarde.</translation>
+    </message>
 </context>
 <context>
     <name>MainWindow</name>

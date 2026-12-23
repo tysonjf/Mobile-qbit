@@ -36,7 +36,8 @@
  *  - the download and "More actions" buttons of the search result cards
  *  - the button that shows the options and filters of the Search tab
  *  - the RSS tab as pages: feeds, articles of a feed, an article
- *  - the space for the fixed header
+ *  - the space for the fixed header, and fitting the page between it and the status bar
+ *  - scrolling the page back after the keyboard of an iPhone closes
  *  - the browser's theme color (status bar of the app added to the home screen)
  *  - column names for the cards of the Trackers and Peers tabs
  */
@@ -424,12 +425,37 @@ window.qBittorrent.Mobile ??= (() => {
 
     /* Header */
 
-    // The header is fixed in the phone layout (see mobile.css), the page starts below it
+    // The header is fixed in the phone layout (see mobile.css), the page starts below it.
+    // Parts of the header and the status bar come and go (toolbar, filter, selection bar),
+    // MochaUI only fits the page between them when the window or the tab changes.
     const setupHeaderHeight = () => {
         const header = document.getElementById("desktopHeader");
-        new ResizeObserver(() => {
-            document.documentElement.style.setProperty("--mobile-header-height", `${header.offsetHeight}px`);
-        }).observe(header);
+        const root = document.documentElement;
+        const updateHeight = () => {
+            root.style.setProperty("--mobile-header-height", `${header.offsetHeight}px`);
+        };
+        updateHeight();
+        root.classList.add("mobileFixedHeader");
+
+        const observer = new ResizeObserver(() => {
+            updateHeight();
+            if (isMobileLayout())
+                MochaUI.Desktop.setDesktopSize();
+        });
+        observer.observe(header);
+        observer.observe(document.getElementById("desktopFooterWrapper"));
+    };
+
+    // iOS scrolls the page to show a text field above the keyboard, and can leave it
+    // scrolled after the keyboard closes. The page itself never scrolls otherwise.
+    const setupKeyboard = () => {
+        document.addEventListener("focusout", () => {
+            setTimeout(() => {
+                const isTyping = document.activeElement?.matches("input, select, textarea, iframe") ?? false;
+                if (isMobileLayout() && !isTyping && (window.scrollY !== 0))
+                    window.scrollTo(0, 0);
+            }, 100);
+        });
     };
 
     /* Theme color */
@@ -978,6 +1004,7 @@ window.qBittorrent.Mobile ??= (() => {
                 setupDetailsPanel();
                 setupTorrentSelection();
                 setupHeaderHeight();
+                setupKeyboard();
                 setupThemeColor();
             });
         }

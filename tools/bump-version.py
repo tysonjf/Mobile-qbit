@@ -14,10 +14,17 @@
 # Prints the new version (e.g. 1.3.0), or nothing when there is nothing to
 # release.
 #
+# --write also puts the version into the URLs of the scripts, styles and pages
+# (?v=${CACHEID}_1_3_0). qBittorrent replaces ${CACHEID}, but by the same value until
+# it restarts, and lets browsers keep the files for 12 hours: without the version
+# a browser could mix files of two releases.
+#
 # Usage: python3 tools/bump-version.py [--bump patch|minor|major ...] [--force] [--write]
+#        python3 tools/bump-version.py --stamp
 #   --bump   one per merged pull request label; other values are ignored
 #   --force  release even if nothing that ships changed
-#   --write  write the new version to private/version.json
+#   --write  write the new version to private/version.json and the URLs
+#   --stamp  only write the version of private/version.json to the URLs
 
 import argparse
 import json
@@ -28,6 +35,8 @@ from pathlib import Path
 REPO_DIR = Path(__file__).resolve().parent.parent
 VERSION_FILE = REPO_DIR / "private" / "version.json"
 SHIPPED = ["private", "public", "translations"]
+# only digits and underscores: monkeypatch.js expects word characters after "?v="
+CACHE_ID = re.compile(r"\$\{CACHEID\}(?:_\d+_\d+_\d+)?")
 BUMPS = ["patch", "minor", "major"]
 
 
@@ -54,15 +63,32 @@ def bumped(version: tuple, bump: str) -> tuple:
     return (major, minor, patch + 1)
 
 
+def stamp_urls(version: str) -> None:
+    stamp = "${CACHEID}_" + version.replace(".", "_")
+    for folder in ["private", "public"]:
+        for path in sorted((REPO_DIR / folder).rglob("*")):
+            if path.suffix not in {".html", ".js"}:
+                continue
+            content = path.read_bytes().decode("utf-8")
+            stamped = CACHE_ID.sub(lambda _: stamp, content)
+            if stamped != content:
+                path.write_bytes(stamped.encode("utf-8"))
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Decide the version of the next release of Mobile-qbit.")
     parser.add_argument("--bump", action="append", default=[], help="patch, minor or major (the biggest one counts)")
     parser.add_argument("--force", action="store_true", help="release even if nothing that ships changed")
-    parser.add_argument("--write", action="store_true", help="write the new version to private/version.json")
+    parser.add_argument("--write", action="store_true", help="write the new version to private/version.json and the URLs")
+    parser.add_argument("--stamp", action="store_true", help="only write the version of private/version.json to the URLs")
     args = parser.parse_args()
 
     data = json.loads(VERSION_FILE.read_text(encoding="utf-8"))
     current = parse(data["version"])
+    if args.stamp:
+        stamp_urls(data["version"])
+        return
+
     tag = last_release_tag()
     if (tag is not None) and not args.force and (git("diff", "--name-only", tag, "HEAD", "--", *SHIPPED).strip() == ""):
         return
@@ -74,9 +100,11 @@ def main() -> None:
         new = bumped(parse(tag) if tag is not None else current, bump)
 
     version = ".".join(str(part) for part in new)
-    if args.write and (new != current):
-        data["version"] = version
-        VERSION_FILE.write_text(json.dumps(data, indent=4) + "\n", encoding="utf-8")
+    if args.write:
+        if new != current:
+            data["version"] = version
+            VERSION_FILE.write_text(json.dumps(data, indent=4) + "\n", encoding="utf-8")
+        stamp_urls(version)
     print(version)
 
 
