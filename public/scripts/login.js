@@ -32,15 +32,53 @@
 // the session timeout passes without requests, e.g. while the phone is locked. The username and
 // password are saved in this browser and sent again when the login page shows up.
 // Logging out forgets them (mocha-init.js).
+//
+// They are saved encrypted: the encrypted login is in localStorage, its key in IndexedDB. The key
+// is not extractable, so scripts can use it but can't read it. Browsers only offer this on
+// secure pages (HTTPS or localhost). Elsewhere nothing is saved and the check box stays hidden.
 const SAVED_LOGIN_KEY = "qbt_mobileSavedLogin";
+const KEY_DATABASE = "qbt_mobileSavedLogin";
+const KEY_STORE = "keys";
 // The time of this tab's last login. The login page showing up again right after a login means
 // that the browser didn't keep qBittorrent's cookie: logging in again would reload forever.
 const LAST_LOGIN_KEY = "qbt_mobileLastLogin";
 const LOGIN_LOOP_TIME = 10000;
 
-const readSavedLogin = () => {
+const canSaveLogin = () => window.isSecureContext && (window.crypto?.subtle !== undefined) && (window.indexedDB !== undefined);
+
+// Runs one request on the store of the encryption key and returns its result
+const accessKeyStore = (mode, makeRequest) => new Promise((resolve, reject) => {
+    const openRequest = indexedDB.open(KEY_DATABASE, 1);
+    openRequest.onupgradeneeded = () => {
+        openRequest.result.createObjectStore(KEY_STORE);
+    };
+    openRequest.onerror = () => {
+        reject(openRequest.error);
+    };
+    openRequest.onsuccess = () => {
+        const database = openRequest.result;
+        const transaction = database.transaction(KEY_STORE, mode);
+        const request = makeRequest(transaction.objectStore(KEY_STORE));
+        transaction.oncomplete = () => {
+            database.close();
+            resolve(request.result);
+        };
+        transaction.onabort = () => {
+            database.close();
+            reject(transaction.error);
+        };
+    };
+});
+
+const readSavedLogin = async () => {
     try {
-        const savedLogin = JSON.parse(localStorage.getItem(SAVED_LOGIN_KEY));
+        const saved = JSON.parse(localStorage.getItem(SAVED_LOGIN_KEY));
+        if ((saved === null) || !canSaveLogin())
+            return null;
+
+        const key = await accessKeyStore("readonly", (store) => store.get("key"));
+        const decrypted = await crypto.subtle.decrypt({ name: "AES-GCM", iv: new Uint8Array(saved.iv) }, key, new Uint8Array(saved.data));
+        const savedLogin = JSON.parse(new TextDecoder().decode(decrypted));
         if ((typeof savedLogin?.username === "string") && (typeof savedLogin?.password === "string"))
             return savedLogin;
     }
@@ -50,15 +88,27 @@ const readSavedLogin = () => {
     return null;
 };
 
-const writeSavedLogin = (savedLogin) => {
+const forgetSavedLogin = () => {
     try {
-        if (savedLogin === null)
-            localStorage.removeItem(SAVED_LOGIN_KEY);
-        else
-            localStorage.setItem(SAVED_LOGIN_KEY, JSON.stringify(savedLogin));
+        localStorage.removeItem(SAVED_LOGIN_KEY);
     }
     catch (err) {
         console.error(err);
+    }
+};
+
+const writeSavedLogin = async (savedLogin) => {
+    try {
+        // a new key every time, the old one is overwritten
+        const key = await crypto.subtle.generateKey({ name: "AES-GCM", length: 256 }, false, ["encrypt", "decrypt"]);
+        const iv = crypto.getRandomValues(new Uint8Array(12));
+        const data = await crypto.subtle.encrypt({ name: "AES-GCM", iv: iv }, key, new TextEncoder().encode(JSON.stringify(savedLogin)));
+        await accessKeyStore("readwrite", (store) => store.put(key, "key"));
+        localStorage.setItem(SAVED_LOGIN_KEY, JSON.stringify({ iv: [...iv], data: [...new Uint8Array(data)] }));
+    }
+    catch (err) {
+        console.error(err);
+        forgetSavedLogin();
     }
 };
 
@@ -85,7 +135,10 @@ const login = (username, password, keepLoggedIn) => {
         })
         .then(async (response) => {
                 if (response.ok) {
-                    writeSavedLogin(keepLoggedIn ? { username: username, password: password } : null);
+                    if (keepLoggedIn && canSaveLogin())
+                        await writeSavedLogin({ username: username, password: password });
+                    else
+                        forgetSavedLogin();
                     try {
                         sessionStorage.setItem(LAST_LOGIN_KEY, Date.now());
                     }
@@ -99,7 +152,7 @@ const login = (username, password, keepLoggedIn) => {
                 else {
                     // wrong username or password: the saved ones are outdated
                     if (response.status === 401) {
-                        writeSavedLogin(null);
+                        forgetSavedLogin();
                         document.getElementById("password").value = "";
                     }
 
@@ -122,12 +175,16 @@ const submitLoginForm = (event) => {
     passwordElement.value = ""; // clear previous value
 };
 
-document.addEventListener("DOMContentLoaded", () => {
+document.addEventListener("DOMContentLoaded", async () => {
     const loginForm = document.getElementById("loginform");
     loginForm.method = "POST";
     loginForm.addEventListener("submit", submitLoginForm);
 
-    const savedLogin = readSavedLogin();
+    if (!canSaveLogin())
+        return;
+    document.getElementById("keepLoggedInRow").hidden = false;
+
+    const savedLogin = await readSavedLogin();
     if (savedLogin === null)
         return;
 

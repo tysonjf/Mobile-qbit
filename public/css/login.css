@@ -44,6 +44,10 @@ body {
     gap: 4px;
 }
 
+#keepLoggedInRow[hidden] {
+    display: none;
+}
+
 #keepLoggedIn {
     margin: 0;
 }

@@ -65,12 +65,12 @@ On every screen size, **Help → Check for WebUI updates** shows whether a newer
 Mobile-qbit release exists and installs it with one tap (see
 [Updating](INSTALL.md#updating)).
 
-**Keep me logged in** on the login page saves the login in the browser and logs in
-again by itself when qBittorrent has forgotten it: after the session timeout (one hour
-without requests by default, e.g. while the phone is locked) or a restart of
-qBittorrent. **Logout** forgets it again (see
-[Troubleshooting](INSTALL.md#troubleshooting)). An open WebUI that lost its login shows
-the login page instead of the last data.
+**Keep me logged in** on the login page (HTTPS only) saves the login encrypted in the
+browser and logs in again by itself when qBittorrent has forgotten it: after the
+session timeout (one hour without requests by default, e.g. while the phone is locked)
+or a restart of qBittorrent. **Logout** forgets it again (see
+[Troubleshooting](INSTALL.md#troubleshooting)). An open WebUI that lost its login
+shows the login page instead of the last data.
 
 **Add to Home Screen** (Safari, Chrome) gives the WebUI the qBittorrent icon and opens
 it like an app (see [Step 3](INSTALL.md#step-3-open-it-on-your-phone) of the

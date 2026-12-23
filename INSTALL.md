@@ -236,8 +236,11 @@ hour the login is gone. Two ways around it, they work well together:
 * Tick **Keep me logged in** on the login page. The browser then saves the username
   and password and logs in again by itself when qBittorrent asks for them, also after
   a restart. Do it once in every browser, and once more in the home screen app on an
-  iPhone. **Logout** forgets them again. The password is saved unencrypted in the
-  browser's storage of that device, so only use it on your own devices.
+  iPhone. **Logout** forgets them again. The box only appears when the WebUI is opened
+  over **HTTPS**, because browsers offer encryption only there: the login is saved
+  encrypted, with a key that scripts can use but not read. This protects against
+  someone reading the browser's saved data, not against someone who can use your
+  unlocked device, so only use it on your own devices.
 * Raise **Session timeout** in *Options → WebUI* (desktop app: *Tools → Options → Web
   UI*), e.g. to `604800` (one week). `0` never times out. This doesn't help after a
   restart of qBittorrent.
