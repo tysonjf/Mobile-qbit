@@ -386,20 +386,33 @@
     :root {
         --mobile-bar-height: 46px;
         --mobile-bottom-inset: env(safe-area-inset-bottom, 0px);
+        --mobile-corner-inset: 4px;
         --mobile-touch-size: 40px;
     }
 
     /*
      * iOS apps on the home screen: the page reaches the bottom of the screen, but the
-     * safe area can be reported as 0. Keep the home indicator off the status bar.
+     * safe area can be reported as 0. Keep the status bar off the home indicator and
+     * the rounded corners. iPhones with a home button (less tall) have neither.
      */
     @supports (-webkit-touch-callout: none) {
-        @media (display-mode: standalone) and (orientation: portrait) {
+        @media (display-mode: standalone) and (aspect-ratio <= 11/20) {
+            :root {
+                --mobile-bottom-inset: max(
+                    env(safe-area-inset-bottom, 0px),
+                    34px
+                );
+                --mobile-corner-inset: 12px;
+            }
+        }
+
+        @media (display-mode: standalone) and (aspect-ratio >= 37/20) {
             :root {
                 --mobile-bottom-inset: max(
                     env(safe-area-inset-bottom, 0px),
                     20px
                 );
+                --mobile-corner-inset: 12px;
             }
         }
     }
@@ -1998,7 +2011,7 @@
         display: flex;
         font-size: 12px;
         height: 34px;
-        padding: 0 4px;
+        padding: 0 var(--mobile-corner-inset);
         scrollbar-width: none;
     }
 
@@ -2187,7 +2200,7 @@
      */
     .mocha.mobileFullscreen {
         border-radius: 0;
-        bottom: 0;
+        bottom: var(--mobile-bottom-inset);
         box-shadow: none;
         height: auto !important;
         left: 0 !important;
