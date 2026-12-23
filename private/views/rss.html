@@ -376,7 +376,7 @@
                 icon: "images/qbittorrent-tray.svg",
                 title: "QBT_TR(Please type a RSS feed URL)QBT_TR[CONTEXT=RSSWidget]",
                 loadMethod: "iframe",
-                contentURL: `newfeed.html?v=${CACHEID}_1_3_1&path=${encodeURIComponent(path)}`,
+                contentURL: `newfeed.html?v=${CACHEID}_1_4_0&path=${encodeURIComponent(path)}`,
                 scrollbars: false,
                 resizable: false,
                 maximizable: false,
@@ -404,7 +404,7 @@
                 icon: "images/qbittorrent-tray.svg",
                 title: "QBT_TR(Please choose a folder name)QBT_TR[CONTEXT=RSSWidget]",
                 loadMethod: "iframe",
-                contentURL: `newfolder.html?v=${CACHEID}_1_3_1&path=${encodeURIComponent(path)}`,
+                contentURL: `newfolder.html?v=${CACHEID}_1_4_0&path=${encodeURIComponent(path)}`,
                 scrollbars: false,
                 resizable: false,
                 maximizable: false,
@@ -539,7 +539,7 @@
                 const iframeElement = document.createElement("iframe");
                 iframeElement.id = "rssDescription";
                 iframeElement.sandbox = "allow-same-origin"; // allowed to get parent css
-                iframeElement.srcdoc = `<html ${rootColor}><head><meta charset="utf-8"><meta name="referrer" content="same-origin"><link rel="stylesheet" type="text/css" href="css/style.css?v=${CACHEID}_1_3_1"><link rel="stylesheet" type="text/css" href="css/mobile.css?v=${CACHEID}_1_3_1"></head><body class="rssArticle">${articleDescription}</body></html>`;
+                iframeElement.srcdoc = `<html ${rootColor}><head><meta charset="utf-8"><meta name="referrer" content="same-origin"><link rel="stylesheet" type="text/css" href="css/style.css?v=${CACHEID}_1_4_0"><link rel="stylesheet" type="text/css" href="css/mobile.css?v=${CACHEID}_1_4_0"></head><body class="rssArticle">${articleDescription}</body></html>`;
 
                 detailsView.append(iframeElement);
             }
@@ -823,7 +823,7 @@
                 icon: "images/qbittorrent-tray.svg",
                 title: "QBT_TR(Please choose a new name for this RSS feed)QBT_TR[CONTEXT=RSSWidget]",
                 loadMethod: "iframe",
-                contentURL: `rename_feed.html?v=${CACHEID}_1_3_1&oldPath=${encodeURIComponent(oldPath)}`,
+                contentURL: `rename_feed.html?v=${CACHEID}_1_4_0&oldPath=${encodeURIComponent(oldPath)}`,
                 scrollbars: false,
                 resizable: false,
                 maximizable: false,
@@ -835,7 +835,7 @@
         const editUrl = (path, url) => {
             const contentURL = new URL("editfeedurl.html", window.location);
             contentURL.search = new URLSearchParams({
-                v: "${CACHEID}_1_3_1",
+                v: "${CACHEID}_1_4_0",
                 path: path,
                 url: url
             });
@@ -860,7 +860,7 @@
                 icon: "images/qbittorrent-tray.svg",
                 title: "QBT_TR(Deletion confirmation)QBT_TR[CONTEXT=RSSWidget]",
                 loadMethod: "iframe",
-                contentURL: `confirmfeeddeletion.html?v=${CACHEID}_1_3_1&paths=${encodeURIComponent(encodedPaths.join("|"))}`,
+                contentURL: `confirmfeeddeletion.html?v=${CACHEID}_1_4_0&paths=${encodeURIComponent(encodedPaths.join("|"))}`,
                 scrollbars: false,
                 resizable: false,
                 maximizable: false,
@@ -982,7 +982,7 @@
                 icon: "images/qbittorrent-tray.svg",
                 title: "QBT_TR(Rss Downloader)QBT_TR[CONTEXT=AutomatedRssDownloader]",
                 loadMethod: "xhr",
-                contentURL: "views/rssDownloader.html?v=${CACHEID}_1_3_1",
+                contentURL: "views/rssDownloader.html?v=${CACHEID}_1_4_0",
                 maximizable: false,
                 width: loadWindowWidth(id, 800, false),
                 height: loadWindowHeight(id, 650, false),

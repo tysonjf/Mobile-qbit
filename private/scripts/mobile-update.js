@@ -594,7 +594,7 @@ window.qBittorrent.MobileUpdate ??= (() => {
             icon: "images/qbittorrent-tray.svg",
             title: "QBT_TR(Check for WebUI updates)QBT_TR[CONTEXT=MobileUpdate]",
             loadMethod: "xhr",
-            contentURL: "views/mobileupdate.html?v=${CACHEID}_1_3_1",
+            contentURL: "views/mobileupdate.html?v=${CACHEID}_1_4_0",
             maximizable: false,
             padding: 10,
             width: 520,

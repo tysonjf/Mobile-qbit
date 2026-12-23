@@ -678,7 +678,7 @@ window.qBittorrent.Search ??= (() => {
                 title: "QBT_TR(Search plugins)QBT_TR[CONTEXT=PluginSelectDlg]",
                 icon: "images/qbittorrent-tray.svg",
                 loadMethod: "xhr",
-                contentURL: "views/searchplugins.html?v=${CACHEID}_1_3_1",
+                contentURL: "views/searchplugins.html?v=${CACHEID}_1_4_0",
                 scrollbars: false,
                 maximizable: false,
                 paddingVertical: 0,

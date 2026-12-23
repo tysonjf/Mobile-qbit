@@ -198,7 +198,7 @@ const initializeWindows = () => {
 
         if (urls && (urls.length > 0)) {
             contentURL.search = new URLSearchParams({
-                v: "${CACHEID}_1_3_1",
+                v: "${CACHEID}_1_4_0",
                 urls: urls.map(encodeURIComponent).join("|")
             });
         }
@@ -233,7 +233,7 @@ const initializeWindows = () => {
             icon: "images/torrent-creator.svg",
             title: "QBT_TR(Torrent Creator)QBT_TR[CONTEXT=TorrentCreator]",
             loadMethod: "xhr",
-            contentURL: "views/torrentcreator.html?v=${CACHEID}_1_3_1",
+            contentURL: "views/torrentcreator.html?v=${CACHEID}_1_4_0",
             scrollbars: true,
             maximizable: true,
             paddingVertical: 0,
@@ -260,11 +260,11 @@ const initializeWindows = () => {
             title: "QBT_TR(Options)QBT_TR[CONTEXT=OptionsDialog]",
             loadMethod: "xhr",
             toolbar: true,
-            contentURL: "views/preferences.html?v=${CACHEID}_1_3_1",
+            contentURL: "views/preferences.html?v=${CACHEID}_1_4_0",
             require: {
-                css: ["css/Tabs.css?v=${CACHEID}_1_3_1"]
+                css: ["css/Tabs.css?v=${CACHEID}_1_4_0"]
             },
-            toolbarURL: "views/preferencesToolbar.html?v=${CACHEID}_1_3_1",
+            toolbarURL: "views/preferencesToolbar.html?v=${CACHEID}_1_4_0",
             maximizable: false,
             closable: true,
             paddingVertical: 0,
@@ -286,7 +286,7 @@ const initializeWindows = () => {
             id: id,
             title: "QBT_TR(Manage Cookies)QBT_TR[CONTEXT=CookiesDialog]",
             loadMethod: "xhr",
-            contentURL: "views/cookies.html?v=${CACHEID}_1_3_1",
+            contentURL: "views/cookies.html?v=${CACHEID}_1_4_0",
             maximizable: false,
             paddingVertical: 0,
             paddingHorizontal: 0,
@@ -328,7 +328,7 @@ const initializeWindows = () => {
     globalUploadLimitFN = () => {
         const contentURL = new URL("speedlimit.html", window.location);
         contentURL.search = new URLSearchParams({
-            v: "${CACHEID}_1_3_1",
+            v: "${CACHEID}_1_4_0",
             hashes: "global",
             type: "upload",
         });
@@ -355,7 +355,7 @@ const initializeWindows = () => {
 
         const contentURL = new URL("speedlimit.html", window.location);
         contentURL.search = new URLSearchParams({
-            v: "${CACHEID}_1_3_1",
+            v: "${CACHEID}_1_4_0",
             hashes: hashes.join("|"),
             type: "upload",
         });
@@ -401,7 +401,7 @@ const initializeWindows = () => {
 
         const contentURL = new URL("shareratio.html", window.location);
         contentURL.search = new URLSearchParams({
-            v: "${CACHEID}_1_3_1",
+            v: "${CACHEID}_1_4_0",
             hashes: hashes.join("|"),
             // if all torrents have same share ratio, display that share ratio. else use the default
             orig: torrentsHaveSameShareRatio ? shareRatio : ""
@@ -478,7 +478,7 @@ const initializeWindows = () => {
     globalDownloadLimitFN = () => {
         const contentURL = new URL("speedlimit.html", window.location);
         contentURL.search = new URLSearchParams({
-            v: "${CACHEID}_1_3_1",
+            v: "${CACHEID}_1_4_0",
             hashes: "global",
             type: "download",
         });
@@ -505,7 +505,7 @@ const initializeWindows = () => {
             icon: "images/qbittorrent-tray.svg",
             title: "QBT_TR(Statistics)QBT_TR[CONTEXT=StatsDialog]",
             loadMethod: "xhr",
-            contentURL: "views/statistics.html?v=${CACHEID}_1_3_1",
+            contentURL: "views/statistics.html?v=${CACHEID}_1_4_0",
             maximizable: false,
             padding: 10,
             width: loadWindowWidth(id, 285),
@@ -526,7 +526,7 @@ const initializeWindows = () => {
 
         const contentURL = new URL("speedlimit.html", window.location);
         contentURL.search = new URLSearchParams({
-            v: "${CACHEID}_1_3_1",
+            v: "${CACHEID}_1_4_0",
             hashes: hashes.join("|"),
             type: "download",
         });
@@ -558,7 +558,7 @@ const initializeWindows = () => {
                         hashes: hashes,
                         forceDeleteFiles: forceDeleteFiles
                     },
-                    contentURL: "views/confirmdeletion.html?v=${CACHEID}_1_3_1",
+                    contentURL: "views/confirmdeletion.html?v=${CACHEID}_1_4_0",
                     onContentLoaded: (w) => {
                         MochaUI.resizeWindow(w, { centered: true });
                         MochaUI.centerWindow(w);
@@ -636,7 +636,7 @@ const initializeWindows = () => {
                         hashes: hashes,
                         enable: enableAutoTMM
                     },
-                    contentURL: "views/confirmAutoTMM.html?v=${CACHEID}_1_3_1"
+                    contentURL: "views/confirmAutoTMM.html?v=${CACHEID}_1_4_0"
                 });
             }
             else {
@@ -668,7 +668,7 @@ const initializeWindows = () => {
                     id: "confirmRecheckDialog",
                     title: "QBT_TR(Recheck confirmation)QBT_TR[CONTEXT=confirmRecheckDialog]",
                     data: { hashes: hashes },
-                    contentURL: "views/confirmRecheck.html?v=${CACHEID}_1_3_1"
+                    contentURL: "views/confirmRecheck.html?v=${CACHEID}_1_4_0"
                 });
             }
             else {
@@ -710,7 +710,7 @@ const initializeWindows = () => {
 
         const contentURL = new URL("setlocation.html", window.location);
         contentURL.search = new URLSearchParams({
-            v: "${CACHEID}_1_3_1",
+            v: "${CACHEID}_1_4_0",
             hashes: hashes.join("|"),
             path: encodeURIComponent(torrentsTable.getRow(hashes[0]).full_data.save_path)
         });
@@ -741,7 +741,7 @@ const initializeWindows = () => {
 
         const contentURL = new URL("rename.html", window.location);
         contentURL.search = new URLSearchParams({
-            v: "${CACHEID}_1_3_1",
+            v: "${CACHEID}_1_4_0",
             hash: hashes[0],
             name: row.full_data.name
         });
@@ -773,7 +773,7 @@ const initializeWindows = () => {
                     title: "QBT_TR(Renaming)QBT_TR[CONTEXT=TransferListWidget]",
                     data: { hash: hash, selectedRows: [] },
                     loadMethod: "xhr",
-                    contentURL: "rename_files.html?v=${CACHEID}_1_3_1",
+                    contentURL: "rename_files.html?v=${CACHEID}_1_4_0",
                     scrollbars: false,
                     resizable: true,
                     maximizable: false,
@@ -841,7 +841,7 @@ const initializeWindows = () => {
                         hashes: hashes,
                         isDeletingVisibleTorrents: true
                     },
-                    contentURL: "views/confirmdeletion.html?v=${CACHEID}_1_3_1",
+                    contentURL: "views/confirmdeletion.html?v=${CACHEID}_1_4_0",
                     onContentLoaded: (w) => {
                         MochaUI.resizeWindow(w, { centered: true });
                         MochaUI.centerWindow(w);
@@ -877,7 +877,7 @@ const initializeWindows = () => {
 
         const contentURL = new URL("newcategory.html", window.location);
         contentURL.search = new URLSearchParams({
-            v: "${CACHEID}_1_3_1",
+            v: "${CACHEID}_1_4_0",
             action: "set",
             hashes: hashes.join("|")
         });
@@ -920,7 +920,7 @@ const initializeWindows = () => {
     createCategoryFN = () => {
         const contentURL = new URL("newcategory.html", window.location);
         contentURL.search = new URLSearchParams({
-            v: "${CACHEID}_1_3_1",
+            v: "${CACHEID}_1_4_0",
             action: "create"
         });
         new MochaUI.Window({
@@ -942,7 +942,7 @@ const initializeWindows = () => {
     createSubcategoryFN = (category) => {
         const contentURL = new URL("newcategory.html", window.location);
         contentURL.search = new URLSearchParams({
-            v: "${CACHEID}_1_3_1",
+            v: "${CACHEID}_1_4_0",
             action: "createSubcategory",
             categoryName: `${category}/`
         });
@@ -965,7 +965,7 @@ const initializeWindows = () => {
     editCategoryFN = (category) => {
         const contentURL = new URL("newcategory.html", window.location);
         contentURL.search = new URLSearchParams({
-            v: "${CACHEID}_1_3_1",
+            v: "${CACHEID}_1_4_0",
             action: "edit",
             categoryName: category
         });
@@ -1029,7 +1029,7 @@ const initializeWindows = () => {
 
         const contentURL = new URL("newtag.html", window.location);
         contentURL.search = new URLSearchParams({
-            v: "${CACHEID}_1_3_1",
+            v: "${CACHEID}_1_4_0",
             action: "set",
             hashes: hashes.join("|")
         });
@@ -1078,7 +1078,7 @@ const initializeWindows = () => {
     createTagFN = () => {
         const contentURL = new URL("newtag.html", window.location);
         contentURL.search = new URLSearchParams({
-            v: "${CACHEID}_1_3_1",
+            v: "${CACHEID}_1_4_0",
             action: "create"
         });
         new MochaUI.Window({
@@ -1133,7 +1133,7 @@ const initializeWindows = () => {
 
         const contentURL = new URL("confirmtrackerdeletion.html", window.location);
         contentURL.search = new URLSearchParams({
-            v: "${CACHEID}_1_3_1",
+            v: "${CACHEID}_1_4_0",
             host: trackerHost,
             urls: [...trackerMap.get(trackerHost).keys()].map(encodeURIComponent).join("|")
         });
@@ -1336,12 +1336,12 @@ const initializeWindows = () => {
             icon: "images/qbittorrent-tray.svg",
             title: "QBT_TR(About qBittorrent)QBT_TR[CONTEXT=AboutDialog]",
             loadMethod: "xhr",
-            contentURL: "views/about.html?v=${CACHEID}_1_3_1",
+            contentURL: "views/about.html?v=${CACHEID}_1_4_0",
             require: {
-                css: ["css/Tabs.css?v=${CACHEID}_1_3_1"]
+                css: ["css/Tabs.css?v=${CACHEID}_1_4_0"]
             },
             toolbar: true,
-            toolbarURL: "views/aboutToolbar.html?v=${CACHEID}_1_3_1",
+            toolbarURL: "views/aboutToolbar.html?v=${CACHEID}_1_4_0",
             padding: 10,
             width: loadWindowWidth(id, 570),
             height: loadWindowHeight(id, 360),
